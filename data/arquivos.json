@@ -1,0 +1,115 @@
+{
+ "gerado_em": "27/11/2026",
+ "grupos": [
+  {
+   "titulo": "Pranchas em PDF",
+   "itens": [
+    {
+     "arquivo": "estudo_plantas_rua_farrapos.pdf",
+     "nome": "Plantas das opções A, B e C",
+     "tipo": "PDF",
+     "tamanho": "75 KB"
+    },
+    {
+     "arquivo": "unidades_ampliadas.pdf",
+     "nome": "Tipologias ampliadas",
+     "tipo": "PDF",
+     "tamanho": "53 KB"
+    },
+    {
+     "arquivo": "fachada_frontal.pdf",
+     "nome": "Fachada frontal",
+     "tipo": "PDF",
+     "tamanho": "46 KB"
+    }
+   ]
+  },
+  {
+   "titulo": "CAD (DXF, metros)",
+   "itens": [
+    {
+     "arquivo": "opcao_A.dxf",
+     "nome": "Opção A — térreo + superior",
+     "tipo": "DXF",
+     "tamanho": "92 KB"
+    },
+    {
+     "arquivo": "opcao_B.dxf",
+     "nome": "Opção B — térreo + superior",
+     "tipo": "DXF",
+     "tamanho": "93 KB"
+    },
+    {
+     "arquivo": "opcao_C.dxf",
+     "nome": "Opção C — térreo + superior",
+     "tipo": "DXF",
+     "tamanho": "91 KB"
+    },
+    {
+     "arquivo": "unidade_kitnet.dxf",
+     "nome": "Kitnet",
+     "tipo": "DXF",
+     "tamanho": "53 KB"
+    },
+    {
+     "arquivo": "unidade_1quarto.dxf",
+     "nome": "Apto 1 quarto",
+     "tipo": "DXF",
+     "tamanho": "61 KB"
+    },
+    {
+     "arquivo": "unidade_2quartos.dxf",
+     "nome": "Apto 2 quartos",
+     "tipo": "DXF",
+     "tamanho": "67 KB"
+    },
+    {
+     "arquivo": "fachada_frontal.dxf",
+     "nome": "Fachada frontal",
+     "tipo": "DXF",
+     "tamanho": "94 KB"
+    }
+   ]
+  },
+  {
+   "titulo": "Imagens em alta",
+   "itens": [
+    {
+     "arquivo": "opcao_A.png",
+     "nome": "Plantas opção A",
+     "tipo": "PNG",
+     "tamanho": "320 KB"
+    },
+    {
+     "arquivo": "opcao_B.png",
+     "nome": "Plantas opção B",
+     "tipo": "PNG",
+     "tamanho": "331 KB"
+    },
+    {
+     "arquivo": "opcao_C.png",
+     "nome": "Plantas opção C",
+     "tipo": "PNG",
+     "tamanho": "314 KB"
+    },
+    {
+     "arquivo": "fachada_frontal.png",
+     "nome": "Fachada frontal",
+     "tipo": "PNG",
+     "tamanho": "147 KB"
+    }
+   ]
+  },
+  {
+   "titulo": "Dados",
+   "itens": [
+    {
+     "arquivo": "modelo.json",
+     "nome": "Geometria das opções (JSON)",
+     "tipo": "JSON",
+     "tamanho": "30 KB"
+    }
+   ]
+  }
+ ]
+}
