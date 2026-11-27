@@ -223,3 +223,7 @@ dialog#lightbox .fechar { position: fixed; top: 1rem; right: 1.2rem; width: 44px
   .ajuda.some { opacity: 0; }
   .joy { bottom: 1rem; left: 1rem; }
 }
+
+.cta-int { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 520px) { .cta-int { font-size: .78rem; padding: .5rem .7rem; } .marca small { display: none; } }
+.atalhos-hero { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.2rem 0 1.6rem; }
