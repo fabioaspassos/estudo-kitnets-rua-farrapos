@@ -169,7 +169,7 @@ def unidade(d, tipo, y0, L, codigo, frente=False, ultima=False, entrada_frontal=
         movel(d, 4.5, y0 + 0.1, 1.4, 1.9, "cama")
         movel(d, 0.05, y0 + 3.1, 0.6, L - 3.2)
         d.text(*P(0.35, 3.1 + (L - 3.2) / 2), "bancada", size=5, rotation=90, color="#666")
-        movel(d, 3.2, y0 + 3.15, 1.8, 0.8, "sofá")
+        movel(d, 4.1, y0 + 3.15, 1.8, 0.8, "sofá")  # fora da frente da porta do quarto (x 3,10–3,90)
         d.text(*P(3.0, 3.0 + (L - 3.0) * 0.62), tag, size=7.5, weight="bold", z=7)
         d.text(*P(3.0, 3.0 + (L - 3.0) * 0.62 - 0.75), "sala · cozinha", size=6, z=7)
         if frente:
