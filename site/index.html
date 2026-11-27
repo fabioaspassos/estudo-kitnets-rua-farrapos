@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rua Farrapos · Estudo preliminar de kitnets — Garanhuns/PE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>window.__errs = []; addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) __errs.push(String(e.message)); });</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">
+    <span class="sigla">RF</span>
+    <div>
+      <strong>Rua Farrapos — kitnets e apartamentos</strong>
+      <small>Estudo preliminar · Boa Vista, Garanhuns/PE · <span id="versao"></span></small>
+    </div>
+  </div>
+  <nav>
+    <a href="#resumo">Resumo</a>
+    <a href="#opcoes">Opções</a>
+    <a href="#modelo">Modelo 3D</a>
+    <a href="#tipologias">Tipologias</a>
+    <a href="#fachada">Fachada</a>
+    <a href="#confirmar">A confirmar</a>
+    <a href="#arquivos">Arquivos</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="resumo" class="bloco resumo">
+  <div class="col-texto">
+    <p class="kicker">Para o arquiteto</p>
+    <h1>Viabilidade de 6 a 7 unidades para estudantes e professores da UFAPE num lote de 9 × 27 m.</h1>
+    <p>Este é um <strong>estudo de massa e de layout</strong> feito pelo proprietário para orientar a conversa, <em>não</em> um anteprojeto legal.
+      As três opções usam o mesmo volume. Ele foi dimensionado pelo coeficiente de utilização, que é o limite que manda aqui, e só
+      muda a divisão em unidades. Todos os desenhos e o modelo 3D saem da mesma geometria e podem ser regenerados.</p>
+    <h3>Partido adotado</h3>
+    <ol class="partido">
+      <li><b>Parede cega na divisa noroeste</b>, com afastamento nulo (Obs. D do Anexo II). Ela protege as unidades do sol da tarde e libera 1,50 m do outro lado.</li>
+      <li><b>Acesso pela lateral sudeste</b>: uma passagem de 2,70 m no térreo (1,20 m coberta + 1,50 m de afastamento) e uma galeria de 1,20 m no superior. Quartos e salas abrem para esse lado, que tem sol da manhã e vento SE.</li>
+      <li><b>Escada na frente</b>, ao lado da kitnet T01. Essa kitnet tem porta e janela para o jardim frontal, então a escada não bloqueia nenhum vão.</li>
+      <li><b>Banhos e áreas de serviço empilhados junto à parede cega</b>, ventilados por duto ou exaustor.</li>
+      <li><b>Recuo frontal</b> com 2 vagas de carro e o acesso de pedestres. <b>Fundos</b> com 4 vagas de moto, bicicletário e varal.</li>
+    </ol>
+  </div>
+  <aside class="ficha">
+    <h3>Ficha do lote</h3>
+    <dl>
+      <dt>Endereço</dt><dd>Rua Farrapos, João da Mata / Boa Vista — CEP 55292-270</dd>
+      <dt>Coordenada</dt><dd class="mono"><a href="https://www.google.com/maps?q=-8.909131,-36.491610" target="_blank" rel="noopener">-8,909131, -36,491610</a></dd>
+      <dt>Dimensões</dt><dd class="mono">9,00 × 27,00 m = 243,00 m²</dd>
+      <dt>Topografia</dt><dd>Lote no nível da rua. A rua tem declive ao longo da testada (falta levantamento)</dd>
+      <dt>Orientação</dt><dd>Frente <b>SO</b> (≈234°) · laterais NO/SE · fundos NE</dd>
+      <dt>Zona</dt><dd>ZAD — Zona de Alta Densidade (Lei 3.620/2008, Anexo II)</dd>
+    </dl>
+    <h3>Parâmetros ZAD</h3>
+    <table class="param">
+      <tr><td>Taxa de ocupação</td><td class="mono">60 %</td></tr>
+      <tr><td>Coef. de utilização</td><td class="mono">1,0 → 243 m²</td></tr>
+      <tr><td>Solo natural</td><td class="mono">15 % → 36,5 m²</td></tr>
+      <tr><td>Gabarito</td><td class="mono">T + 1</td></tr>
+      <tr><td>Afast. frontal / fundos</td><td class="mono">5,00 / 3,00 m</td></tr>
+      <tr><td>Afast. lateral</td><td class="mono">1,50 m (nulo s/ aberturas)</td></tr>
+      <tr><td>Lote / testada mín.</td><td class="mono">125 m² / 7,50 m</td></tr>
+    </table>
+    <p class="nota">Fonte: Plano Diretor Participativo de Garanhuns, Lei nº 3.620/2008, Anexo II, Quadro 1. O plano está em revisão (licitação aberta em 2026).</p>
+  </aside>
+</section>
+
+<section id="opcoes" class="bloco">
+  <header class="cab">
+    <p class="kicker">Comparativo</p>
+    <h2>Três divisões do mesmo volume</h2>
+  </header>
+  <div class="tabela-wrap">
+    <table class="comparativo" id="tabela-opcoes"></table>
+  </div>
+  <div class="opcoes-grid" id="cards-opcoes"></div>
+</section>
+
+<section id="modelo" class="bloco modelo">
+  <header class="cab">
+    <p class="kicker">Volumetria</p>
+    <h2>Modelo 3D navegável com insolação real</h2>
+    <p class="sub">Arraste para girar, use a roda do mouse para zoom e o botão direito para deslocar a vista. A posição do sol é calculada para a coordenada do lote. Os vizinhos são hipotéticos, um T+1 genérico, e servem só para ter noção do sombreamento.</p>
+  </header>
+  <div class="viewer-wrap">
+    <div id="viewer" class="viewer"><div class="carregando">carregando modelo…</div></div>
+    <div class="painel" id="painel">
+      <fieldset>
+        <legend>Opção</legend>
+        <div class="seg" data-grupo="opcao">
+          <button data-v="A" class="on">A</button><button data-v="B">B</button><button data-v="C">C</button>
+        </div>
+        <p class="op-desc" id="op-desc"></p>
+      </fieldset>
+      <fieldset>
+        <legend>Vista</legend>
+        <div class="seg seg-wrap" data-grupo="vista">
+          <button data-v="3d" class="on">3D</button><button data-v="fachada">Fachada</button>
+          <button data-v="lateral">Lateral SE</button><button data-v="fundos">Fundos</button><button data-v="topo">Topo</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Camadas</legend>
+        <label><input type="checkbox" data-k="cobertura" checked> Cobertura</label>
+        <label><input type="checkbox" data-k="superior" checked> Pavimento superior</label>
+        <label><input type="checkbox" data-k="explodir"> Separar pavimentos</label>
+        <label><input type="checkbox" data-k="muros" checked> Muros e gradil</label>
+        <label><input type="checkbox" data-k="vizinhos"> Vizinhos hipotéticos</label>
+        <label><input type="checkbox" data-k="rotulos" checked> Rótulos das unidades</label>
+      </fieldset>
+      <fieldset>
+        <legend>Sol</legend>
+        <div class="seg seg-wrap" data-grupo="data">
+          <button data-v="06-21" class="on">21 jun</button><button data-v="03-21">21 mar</button><button data-v="12-21">21 dez</button><button data-v="hoje">hoje</button>
+        </div>
+        <div class="hora">
+          <input type="range" id="hora" min="5.75" max="18.25" step="0.25" value="15">
+          <button id="play" title="animar o dia">▶</button>
+        </div>
+        <p class="mono sol-info" id="sol-info"></p>
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<section id="tipologias" class="bloco">
+  <header class="cab">
+    <p class="kicker">Unidades</p>
+    <h2>Tipologias mobiliadas</h2>
+    <p class="sub">Todas têm 6,30 m de largura, da parede cega até a galeria. Muda só a profundidade. As medidas estão no eixo das paredes.</p>
+  </header>
+  <div class="tipos">
+    <figure class="tipo"><a href="img/unidade_kitnet.png" class="zoom"><img src="img/unidade_kitnet.png" alt="Planta da kitnet" loading="lazy"></a>
+      <figcaption><b>Kitnet</b><span class="mono">26,8 m² · 6,30 × 4,25</span>Cama de casal, roupeiro, bancada de estudo junto à janela, kitchenette e banho com box. Variantes: T01, de frente para o jardim, e as kitnets de 29 a 31,5 m² da opção B.</figcaption></figure>
+    <figure class="tipo"><a href="img/unidade_1quarto.png" class="zoom"><img src="img/unidade_1quarto.png" alt="Planta do apartamento de 1 quarto" loading="lazy"></a>
+      <figcaption><b>Apto 1 quarto</b><span class="mono">37,8 m² · 6,30 × 6,00</span>Quarto de 3,40 × 3,00 m, sala e cozinha integradas e área de serviço própria. Atende casal, pós-graduando ou professor.</figcaption></figure>
+    <figure class="tipo"><a href="img/unidade_2quartos.png" class="zoom"><img src="img/unidade_2quartos.png" alt="Planta do apartamento de 2 quartos" loading="lazy"></a>
+      <figcaption><b>Apto 2 quartos</b><span class="mono">53,5 m² · 6,30 × 8,50</span>Quarto de casal e quarto de solteiro, os dois com mesa de estudo, mais despensa e área de serviço. Para 2 estudantes dividindo ou família pequena.</figcaption></figure>
+  </div>
+</section>
+
+<section id="fachada" class="bloco">
+  <header class="cab">
+    <p class="kicker">Elevação</p>
+    <h2>Fachada frontal (sudoeste)</h2>
+    <p class="sub">Duas variantes, conforme a unidade que fica no superior da frente. Na fachada SO, que pega sol da tarde, há reboco claro, marquise de 0,60 m sobre o acesso e brise vertical na janela do quarto. O telhado de fibrocimento fica oculto pela platibanda.</p>
+  </header>
+  <figure class="largo"><a href="img/fachada_frontal.png" class="zoom"><img src="img/fachada_frontal.png" alt="Fachada frontal, variantes A/C e B" loading="lazy"></a></figure>
+</section>
+
+<section id="confirmar" class="bloco confirmar">
+  <header class="cab">
+    <p class="kicker">Pendências</p>
+    <h2>O que precisa ser confirmado</h2>
+  </header>
+  <ol class="pendencias">
+    <li><b>Vagas para uso residencial.</b> O Plano Diretor só fixa 1 vaga a cada 50 m² para usos não residenciais (art. 77). Se essa regra for aplicada aqui, seriam cerca de 5 vagas. O estudo prevê 2 vagas de carro e 4 de moto. É o item que mais pode mudar o desenho.</li>
+    <li><b>Solo natural no recuo frontal (Obs. F).</b> O recuo frontal é praticamente todo ocupado pelas vagas. O mínimo de 36,5 m² é atingido com os jardins da lateral e dos fundos. Piso drenante, como concregrama, conta como solo natural?</li>
+    <li><b>Recuo frontal predominante (Obs. C).</b> Em quadra consolidada, a prefeitura pode exigir o alinhamento predominante da rua no lugar dos 5,00 m.</li>
+    <li><b>Banhos e áreas de serviço sem janela.</b> Ficam junto à parede cega. É preciso confirmar se o Código de Obras aceita ventilação por duto ou exaustão mecânica.</li>
+    <li><b>Cômputo de área.</b> O estudo conta a galeria e a escada na área construída, de forma conservadora, e chega a 234,5 m² contra o limite de 243 m². Se a prefeitura não computar essas áreas, sobra espaço para unidades maiores.</li>
+    <li><b>Outorga onerosa</b> (Leis 4.071/2014 e 4.784/2021). Ela permitiria passar do coeficiente 1,0 mediante pagamento à prefeitura.</li>
+    <li><b>Topografia.</b> Como a rua tem declive ao longo da testada, falta definir a cota do térreo e se o acesso precisa de degraus ou rampa.</li>
+  </ol>
+</section>
+
+<section id="arquivos" class="bloco">
+  <header class="cab">
+    <p class="kicker">Downloads</p>
+    <h2>Arquivos</h2>
+    <p class="sub">Os DXF estão em metros, com camadas (PAREDE, PORTA, JANELA, MOBILIARIO, COTA, LOTE, AFASTAMENTO…), e abrem no AutoCAD, BricsCAD ou LibreCAD.</p>
+  </header>
+  <div class="arquivos" id="lista-arquivos"></div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p>Estudo preliminar para discussão. Não é projeto legal: a aprovação na Prefeitura de Garanhuns exige projeto assinado por profissional habilitado, com ART ou RRT. As medidas são aproximadas e estão no eixo das paredes.</p>
+</footer>
+
+<dialog id="lightbox"><img alt=""><button class="fechar" aria-label="fechar">×</button></dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
