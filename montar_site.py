@@ -14,7 +14,7 @@ SAIDA = BASE / "saida"
 SITE = BASE / "site"
 PY = sys.executable
 
-for script in ("gerar_plantas.py", "detalhar_unidades.py", "gerar_fachada.py", "exportar_modelo.py"):
+for script in ("gerar_plantas.py", "detalhar_unidades.py", "gerar_fachada.py", "exportar_modelo.py", "exportar_interiores.py"):
     subprocess.run([PY, str(BASE / script)], check=True, stdout=subprocess.DEVNULL)
 
 (SITE / "img").mkdir(parents=True, exist_ok=True)

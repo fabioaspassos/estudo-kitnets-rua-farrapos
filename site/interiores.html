@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Interiores 3D · Rua Farrapos — estudo preliminar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>window.__errs = []; addEventListener('error', e => { if (!/ResizeObserver loop/.test(e.message)) __errs.push(String(e.message)); });
+addEventListener('unhandledrejection', e => __errs.push('promise: ' + (e.reason && e.reason.message || e.reason)));</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+</head>
+<body class="pagina-int">
+
+<header class="topo">
+  <div class="marca">
+    <a class="sigla" href="./" title="voltar ao estudo">RF</a>
+    <div>
+      <strong>Interiores 3D: caminhe pelas unidades</strong>
+      <small><a href="./">← voltar ao estudo</a> · <span id="titulo-tipo"></span></small>
+    </div>
+  </div>
+  <div class="seg tipos-seg" role="group" aria-label="Tipologia">
+    <button data-tipo="kitnet">Kitnet</button><button data-tipo="1quarto">1 quarto</button><button data-tipo="2quartos">2 quartos</button>
+  </div>
+</header>
+
+<div class="int-wrap">
+  <div id="cena" class="cena">
+    <div id="carregando" class="carregando">montando o ambiente…</div>
+    <div class="mira" aria-hidden="true"></div>
+    <div class="hud-amb" id="hud-amb"></div>
+    <div class="ajuda">
+      <span class="so-desk"><b>Clique</b> na cena para olhar com o mouse · <b>W A S D</b> ou setas para andar · <b>Shift</b> corre · <b>Esc</b> solta o mouse · <b>C</b> vista em corte · <b>L</b> dia/noite</span>
+      <span class="so-toque"><b>Arraste</b> para olhar · <b>joystick</b> para andar · <b>toque no piso</b> para ir até ele</span>
+    </div>
+    <div id="joy" class="joy" aria-label="joystick"><i></i></div>
+    <svg id="mapa" class="mapa" aria-label="minimapa — clique para ir até o ponto"></svg>
+  </div>
+
+  <aside class="int-painel">
+    <fieldset>
+      <legend>Modo</legend>
+      <div class="seg"><button data-modo="andar" class="on">Caminhar</button><button data-modo="corte">Vista em corte</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Ir para</legend>
+      <div class="seg seg-wrap" id="ambientes"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Luz</legend>
+      <div class="seg"><button data-luz="dia" class="on">Dia (9h, sol SE)</button><button data-luz="noite">Noite</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>Campo de visão <span id="fov-v" class="mono">72°</span></legend>
+      <input type="range" id="fov" min="55" max="100" step="1" value="72">
+      <p class="nota">72° fica perto da visão humana. Ângulos maiores ajudam a ver cômodos pequenos inteiros, mas fazem o espaço parecer maior do que é.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Sobre esta unidade</legend>
+      <ul class="notas-tipo" id="notas-tipo"></ul>
+      <p class="nota">Pé-direito de 2,60 m, olhos a 1,60 m e mobiliário em medidas comerciais. Os vizinhos e o entorno são hipotéticos. A unidade está no pavimento superior, com acesso pela galeria.</p>
+    </fieldset>
+  </aside>
+</div>
+
+<script type="module" src="js/interiores.js"></script>
+</body>
+</html>

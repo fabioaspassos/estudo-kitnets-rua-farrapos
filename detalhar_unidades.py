@@ -28,8 +28,17 @@ def elipse(cx, cy, rx, ry, n=28):
     return [(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
 
+# ---------------------------------------------------------------- registro semantico (modelo 3D)
+def reg(d, tipo, **kw):
+    """Guarda o movel com tipo e medidas para o passeio 3D (exportar_interiores.py)."""
+    if not hasattr(d, "moveis"):
+        d.moveis = []
+    d.moveis.append({"tipo": tipo, **{k: (round(v, 3) if isinstance(v, float) else v) for k, v in kw.items()}})
+
+
 # ---------------------------------------------------------------- simbolos de mobiliario
 def cama(d, x, y, w, h, travesseiro="baixo"):
+    reg(d, "cama", x=x, y=y, w=w, h=h, trav=travesseiro)
     d.rect(x, y, w, h, "MOBILIARIO", **MOB)
     if travesseiro in ("baixo", "cima"):
         n = 2 if w > 1.2 else 1
@@ -50,6 +59,7 @@ def cama(d, x, y, w, h, travesseiro="baixo"):
 
 
 def guarda_roupa(d, x, y, w, h):
+    reg(d, "roupeiro", x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "MOBILIARIO", **MOB)
     d.line([(x, y), (x + w, y + h)], "MOBILIARIO", color="#999", lw=0.4, z=3.6)
     d.line([(x + w, y), (x, y + h)], "MOBILIARIO", color="#999", lw=0.4, z=3.6)
@@ -57,6 +67,7 @@ def guarda_roupa(d, x, y, w, h):
 
 
 def bancada(d, x, y, w, h, pia=None, fogao=None, nome=None):
+    reg(d, "bancada", x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "MOBILIARIO", fc="#e2ddd3", ec="#6f6f6f", lw=0.7, z=3)
     if pia:  # (cx, cy) centro da cuba
         cx, cy = pia
@@ -77,12 +88,14 @@ def bancada(d, x, y, w, h, pia=None, fogao=None, nome=None):
 
 
 def geladeira(d, x, y, w=0.7, h=0.7):
+    reg(d, "geladeira", x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "MOBILIARIO", fc="#f5f5f5", ec="#555", lw=0.8, z=3)
     d.text(x + w / 2, y + h / 2, "gel.", size=4.5, color="#555", z=6)
 
 
 def vaso(d, cx, cy, ang):
     """ang = direcao para onde o vaso 'olha' (0 = +u, 90 = +v...). Caixa acoplada encostada na parede oposta."""
+    reg(d, "vaso", cx=cx, cy=cy, ang=ang)
     a = math.radians(ang)
     ux, uy = math.cos(a), math.sin(a)
     px, py = -uy, ux
@@ -98,11 +111,13 @@ def vaso(d, cx, cy, ang):
 
 
 def lavatorio(d, x, y, w=0.45, h=0.5):
+    reg(d, "lavatorio", x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "LOUCA", **LOUCA)
     d.poly(elipse(x + w / 2, y + h / 2, w * 0.32, h * 0.3), "LOUCA", fc="none", ec="#555", lw=0.5, z=3.6)
 
 
 def box(d, x, y, w, h):
+    reg(d, "box", x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "LOUCA", fc="#e7f0f7", ec="#555", lw=0.6, z=3)
     d.line([(x, y), (x + w, y + h)], "LOUCA", color="#9ab", lw=0.4, z=3.4)
     d.line([(x + w, y), (x, y + h)], "LOUCA", color="#9ab", lw=0.4, z=3.4)
@@ -111,17 +126,20 @@ def box(d, x, y, w, h):
 
 
 def maquina(d, x, y):
+    reg(d, "lavadora", x=x, y=y, w=0.6, h=0.6)
     d.rect(x, y, 0.6, 0.6, "MOBILIARIO", fc="white", ec="#555", lw=0.7, z=3)
     d.poly(circ(x + 0.3, y + 0.3, 0.2), "MOBILIARIO", fc="none", ec="#555", lw=0.5, z=3.6)
     d.text(x + 0.3, y + 0.3, "lav.", size=4, color="#555", z=6)
 
 
 def tanque(d, x, y):
+    reg(d, "tanque", x=x, y=y, w=0.5, h=0.5)
     d.rect(x, y, 0.5, 0.5, "LOUCA", **LOUCA)
     d.rect(x + 0.08, y + 0.08, 0.34, 0.3, "LOUCA", fc="none", ec="#777", lw=0.4, z=3.6)
 
 
 def mesa(d, cx, cy, w, h, lugares):
+    reg(d, "mesa", cx=cx, cy=cy, w=w, h=h, lugares=lugares)
     d.rect(cx - w / 2, cy - h / 2, w, h, "MOBILIARIO", fc="#e2d5c3", ec="#6f6f6f", lw=0.7, z=3)
     pos = []
     if lugares >= 2:
@@ -133,6 +151,7 @@ def mesa(d, cx, cy, w, h, lugares):
 
 
 def sofa(d, x, y, w, h, encosto="baixo"):
+    reg(d, "sofa", x=x, y=y, w=w, h=h, encosto=encosto)
     d.rect(x, y, w, h, "MOBILIARIO", **MOB)
     if encosto == "baixo":
         d.rect(x, y, w, 0.2, "MOBILIARIO", fc="#d6d6d6", ec="#777", lw=0.5, z=3.4)
@@ -143,6 +162,8 @@ def sofa(d, x, y, w, h, encosto="baixo"):
 
 
 def generico(d, x, y, w, h, nome, rot=0):
+    reg(d, {"c.m.": "criado", "estudo": "escrivaninha", "mesa": "escrivaninha", "rack/TV": "rack"}.get(nome, "caixa"),
+        x=x, y=y, w=w, h=h)
     d.rect(x, y, w, h, "MOBILIARIO", **MOB)
     d.text(x + w / 2, y + h / 2, nome, size=4.5, color="#555", rotation=rot, z=6)
 
@@ -186,6 +207,8 @@ def kitnet():
     vaso(d, 0.42, 1.6, 0)
     # cozinha
     bancada(d, 0.05, 2.45, 0.6, 1.05)
+    reg(d, "pia", x=0.12, y=2.62, w=0.4, h=0.5)
+    reg(d, "cooktop", x=0.1, y=3.2, w=0.5, h=0.27, bocas=2)
     d.rect(0.12, 2.62, 0.4, 0.5, "LOUCA", **LOUCA)
     d.rect(0.1, 3.2, 0.5, 0.27, "MOBILIARIO", fc="#d0d0d0", ec="#555", lw=0.6, z=3.5)
     for oy in (0.0,):
@@ -199,6 +222,7 @@ def kitnet():
     # estudo / refeicao
     generico(d, 5.75, 0.35, 0.5, 1.1, "estudo", rot=90)
     d.rect(5.2, 0.7, 0.4, 0.4, "MOBILIARIO", fc="#f2f2f2", ec="#888", lw=0.5, z=2.9)
+    reg(d, "cadeira", x=5.2, y=0.7, w=0.4, h=0.4, frente="x+")
     mesa(d, 2.55, 3.25, 0.75, 0.75, 2)
     sofa(d, 3.6, 3.5, 1.5, 0.7, "cima")
     d.text(4.2, 2.3, "Estar · Cozinha · Dormir", size=6.5)
@@ -234,6 +258,8 @@ def um_quarto():
     generico(d, 5.75, 2.1, 0.5, 0.85, "mesa", rot=90)
     # sala/cozinha
     bancada(d, 0.05, 3.05, 0.6, 2.1)
+    reg(d, "pia", x=0.12, y=3.35, w=0.4, h=0.5)
+    reg(d, "cooktop", x=0.08, y=4.1, w=0.54, h=0.54, bocas=4)
     d.rect(0.12, 3.35, 0.4, 0.5, "LOUCA", **LOUCA)
     d.rect(0.08, 4.1, 0.54, 0.54, "MOBILIARIO", fc="#d0d0d0", ec="#555", lw=0.6, z=3.5)
     for ox, oy in [(-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)]:
@@ -271,6 +297,7 @@ def dois_quartos():
     for k in range(4):
         d.line([(0.05, 4.15 + k * 0.4), (0.55, 4.15 + k * 0.4)], "MOBILIARIO", color="#888", lw=0.5, z=3.4)
     d.rect(0.05, 4.05, 0.5, 1.7, "MOBILIARIO", fc="none", ec="#777", lw=0.6, z=3.3)
+    reg(d, "estante", x=0.05, y=4.05, w=0.5, h=1.7)
     d.text(2.6, 2.9, "circulação 1,20", size=5, rotation=90, color="#666")
     # quarto 1 (casal) 3,10 x 3,00 — cama girada, cabeceira na janela
     cama(d, 4.4, 0.08, 1.9, 1.4, "dir")
@@ -282,6 +309,8 @@ def dois_quartos():
     generico(d, 4.15, 3.05, 1.0, 0.5, "estudo")
     # sala/cozinha 6,30 x 2,70
     bancada(d, 0.05, 5.85, 0.6, 1.85)
+    reg(d, "pia", x=0.12, y=6.05, w=0.4, h=0.5)
+    reg(d, "cooktop", x=0.08, y=6.85, w=0.54, h=0.54, bocas=4)
     d.rect(0.12, 6.05, 0.4, 0.5, "LOUCA", **LOUCA)
     d.rect(0.08, 6.85, 0.54, 0.54, "MOBILIARIO", fc="#d0d0d0", ec="#555", lw=0.6, z=3.5)
     for ox, oy in [(-0.12, -0.12), (0.12, -0.12), (-0.12, 0.12), (0.12, 0.12)]:

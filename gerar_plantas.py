@@ -39,6 +39,7 @@ class Desenho:
     def __init__(self):
         self.items = []
         self.openings = []  # vaos para o modelo 3D: (tipo, (x0, y0), (x1, y1))
+        self.folhas = []    # folhas de porta (dobradica, direcao do vao, sentido de abertura, largura)
 
     def rect(self, x, y, w, h, layer, **kw):
         self.items.append(("rect", (x, y, w, h), layer, kw))
@@ -63,6 +64,8 @@ def porta(d, hinge, along, into, w=0.8):
     ax, ay = along
     ix, iy = into
     d.openings.append(("porta", (hx, hy), (hx + w * ax, hy + w * ay)))
+    if hasattr(d, "folhas"):
+        d.folhas.append({"hinge": [hx, hy], "along": [ax, ay], "into": [ix, iy], "w": w})
     d.line([(hx, hy), (hx + w * ax, hy + w * ay)], "VAO", color="white", lw=6.5, z=4)
     d.line([(hx, hy), (hx + w * ix, hy + w * iy)], "PORTA", color="k", lw=1.0, z=5)
     a_into = math.degrees(math.atan2(iy, ix))
